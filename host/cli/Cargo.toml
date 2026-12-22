@@ -1,0 +1,15 @@
+[package]
+name = "xflasher-cli"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-2.0-or-later"
+
+[[bin]]
+name = "xflasher"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+serialport = "4.10.1"
+xflasher = { path = "../lib" }
