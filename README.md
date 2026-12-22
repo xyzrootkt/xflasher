@@ -35,7 +35,7 @@ The host build needs `pkg-config` and libudev.
 > **Proposed only.** The firmware has no SPI backend yet, so do not connect a console.
 
 | ESP32-S3 | Xbox 360 signal |
-|----------|-----------------|
+| -------- | --------------- |
 | GPIO10   | SPI_SS_N        |
 | GPIO11   | SPI_MOSI        |
 | GPIO12   | SPI_CLK         |
@@ -49,3 +49,11 @@ against a diagram for your motherboard revision. Corona 4GB uses eMMC and is a s
 
 - Solder with the console unplugged.
 - Connect only signals and GND (3.3 V logic), never 3V3 or 5V between the boards.
+
+## License:
+
+- See [LICENSE](./LICENSE)
+
+## Inspiration:
+
+- [PicoFlasher](https://github.com/X360Tools/PicoFlasher)

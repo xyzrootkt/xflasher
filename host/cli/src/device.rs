@@ -9,6 +9,8 @@ use xflasher::{Frame, HEADER_LEN, MAGIC, MAX_PAYLOAD};
 const ESPRESSIF_VID: u16 = 0x303A;
 /// Built-in USB-Serial-JTAG of the ESP32-S3, which is not our firmware.
 const JTAG_PID: u16 = 0x1001;
+/// The firmware uses PicoFlasher's IDs so that its PC tools work.
+const PICOFLASHER_ID: (u16, u16) = (0x600D, 0x7001);
 const TIMEOUT: Duration = Duration::from_secs(1);
 const FLAG_RESPONSE: u16 = 0x0001;
 const FLAG_ERROR: u16 = 0x0002;
@@ -18,7 +20,8 @@ pub fn candidates() -> Result<Vec<String>, serialport::Error> {
         .into_iter()
         .filter(|p| {
             matches!(&p.port_type, SerialPortType::UsbPort(usb)
-                if usb.vid == ESPRESSIF_VID && usb.pid != JTAG_PID)
+                if (usb.vid, usb.pid) == PICOFLASHER_ID
+                    || (usb.vid == ESPRESSIF_VID && usb.pid != JTAG_PID))
         })
         .map(|p| p.port_name)
         .collect())
